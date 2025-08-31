@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP a través de URL</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="static/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Header Section -->
+                <div class="text-center mb-5">
+                    <h1 class="display-4 mb-3">
+                        <i class="fas fa-globe text-primary me-3"></i>
+                        IP desde URL
+                    </h1>
+                    <p class="lead text-muted">
+                        Introduzca la URL de un sitio web para descubrir su dirección IP a través de la búsqueda DNS
+                    </p>
+                </div>
+
+                <!-- Main Form Card -->
+                <div class="card shadow-lg mb-4">
+                    <div class="card-body p-4">
+                        <form id="resolverForm" class="needs-validation" novalidate>
+                            <div class="mb-4">
+                                <label for="url" class="form-label h5">
+                                    <i class="fas fa-link me-2"></i>
+                                    Url de la Web
+                                </label>
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                    <input type="text" class="form-control" id="url" name="url"
+                                        placeholder="Ingrese la URL del sitio web (por ejemplo, google.com o https://example.com)"
+                                        required>
+                                </div>
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Puedes ingresar con o sin http:// o https://
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg" id="resolveBtn">
+                                    <i class="fas fa-search me-2"></i>
+                                    Resolver dirección IP
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loadingSpinner" class="text-center mb-4" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Resolviendo dirección IP a través de la búsqueda DNS...</p>
+                </div>
+
+                <!-- Alert Messages -->
+                <div id="alertContainer"></div>
+
+                <!-- Results Section -->
+                <div id="resultCard" class="card shadow-lg result-card" style="display: none;">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="card-title mb-0">
+                            <i class="fas fa-server me-2"></i>
+                            DNS Resultado
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="result-item">
+                                    <div class="result-label">
+                                        <i class="fas fa-link text-primary me-2"></i>
+                                        URL Original
+                                    </div>
+                                    <div class="result-value" id="originalUrl">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="result-item">
+                                    <div class="result-label">
+                                        <i class="fas fa-globe text-info me-2"></i>
+                                        Nombre del Host
+                                    </div>
+                                    <div class="result-value" id="hostname">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="result-item">
+                                    <div class="result-label">
+                                        <i class="fas fa-network-wired text-success me-2"></i>
+                                        Dirección IP
+                                    </div>
+                                    <div class="result-value ip-address" id="ipAddress">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top" id="copySection" style="display: none;">
+                            <div class="d-flex justify-content-center">
+                                <button type="button" class="btn btn-outline-secondary" onclick="copyToClipboard()">
+                                    <i class="fas fa-copy me-2"></i>
+                                    Copiar IP
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Information Section -->
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-info-circle text-info me-2"></i>
+                            Como funciona
+                        </h5>
+                        <p class="card-text text-muted">
+                            Esta herramienta realiza búsquedas de DNS (Sistema de Nombres de Dominio)
+                            para resolver las URL de los sitios web a sus direcciones IP correspondientes.
+                            Utiliza servicios públicos de DNS sobre HTTPS para una resolución de DNS precisa
+                            y segura directamente en su navegador.
+                        </p>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-4">
+                                <div class="feature-item">
+                                    <i class="fas fa-shield-alt text-success me-2"></i>
+                                    <small>DNS seguro sobre HTTPS</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-item">
+                                    <i class="fas fa-mobile-alt text-primary me-2"></i>
+                                    <small>Responisvo Móvil</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="feature-item">
+                                    <i class="fas fa-bolt text-warning me-2"></i>
+                                    <small>Búsqueda rápida del lado del cliente</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentIpAddress = '';
+
+        // Validate URL function
+        function validateUrl(url) {
+            if (!url) {
+                return { isValid: false, error: "Por favor rellena la URL" };
+            }
+
+            // Add protocol if missing
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                url = 'https://' + url;
+            }
+
+            try {
+                const parsed = new URL(url);
+                if (!parsed.hostname) {
+                    return { isValid: false, error: "Invalid URL format" };
+                }
+
+                return { isValid: true, hostname: parsed.hostname, cleanUrl: url };
+            } catch (e) {
+                return { isValid: false, error: "URL parsing error: " + e.message };
+            }
+        }
+
+        // Resolve IP using DNS over HTTPS
+        async function resolveIP(hostname) {
+            try {
+                // Using Cloudflare DNS over HTTPS
+                const response = await fetch(`https://cloudflare-dns.com/dns-query?name=${hostname}&type=A`, {
+                    headers: {
+                        'Accept': 'application/dns-json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('DNS query failed');
+                }
+
+                const data = await response.json();
+
+                if (data.Answer && data.Answer.length > 0) {
+                    // Find A record (IPv4)
+                    const aRecord = data.Answer.find(record => record.type === 1);
+                    if (aRecord) {
+                        return { success: true, ip: aRecord.data };
+                    }
+                }
+
+                throw new Error('No A record found');
+            } catch (error) {
+                // Fallback to Google DNS
+                try {
+                    const response = await fetch(`https://dns.google/resolve?name=${hostname}&type=A`);
+                    const data = await response.json();
+
+                    if (data.Answer && data.Answer.length > 0) {
+                        const aRecord = data.Answer.find(record => record.type === 1);
+                        if (aRecord) {
+                            return { success: true, ip: aRecord.data };
+                        }
+                    }
+
+                    throw new Error('No A record found in fallback');
+                } catch (fallbackError) {
+                    return { success: false, error: 'DNS resolution failed: ' + error.message };
+                }
+            }
+        }
+
+        // Show alert message
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertId = 'alert-' + Date.now();
+
+            const alertHtml = `
+                <div class="alert alert-${type === 'error' ? 'danger' : 'success'} alert-dismissible fade show" role="alert" id="${alertId}">
+                    <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : 'check-circle'} me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+
+            alertContainer.innerHTML = alertHtml;
+
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                const alert = document.getElementById(alertId);
+                if (alert) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+
+        // Display results
+        function displayResult(originalUrl, hostname, ipAddress) {
+            document.getElementById('originalUrl').textContent = originalUrl;
+            document.getElementById('hostname').textContent = hostname;
+
+            const ipElement = document.getElementById('ipAddress');
+            const copySection = document.getElementById('copySection');
+
+            if (ipAddress) {
+                currentIpAddress = ipAddress;
+                ipElement.innerHTML = `<span class="badge bg-success fs-6 p-2">${ipAddress}</span>`;
+                copySection.style.display = 'block';
+                showAlert(`Successfully resolved ${hostname} to ${ipAddress}`, 'success');
+            } else {
+                ipElement.innerHTML = `<span class="badge bg-danger fs-6 p-2">Resolution Failed</span>`;
+                copySection.style.display = 'none';
+            }
+
+            document.getElementById('resultCard').style.display = 'block';
+        }
+
+        // Copy to clipboard function
+        function copyToClipboard() {
+            if (currentIpAddress) {
+                navigator.clipboard.writeText(currentIpAddress).then(function () {
+                    const btn = event.target.closest('button');
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-check me-2"></i>Copied!';
+                    btn.classList.remove('btn-outline-secondary');
+                    btn.classList.add('btn-success');
+
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.classList.remove('btn-success');
+                        btn.classList.add('btn-outline-secondary');
+                    }, 2000);
+                });
+            }
+        }
+
+        // Form submission handler
+        document.getElementById('resolverForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const urlInput = document.getElementById('url');
+            const resolveBtn = document.getElementById('resolveBtn');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const resultCard = document.getElementById('resultCard');
+            const alertContainer = document.getElementById('alertContainer');
+
+            const url = urlInput.value.trim();
+
+            // Clear previous results
+            alertContainer.innerHTML = '';
+            resultCard.style.display = 'none';
+
+            // Validate URL
+            const validation = validateUrl(url);
+
+            if (!validation.isValid) {
+                showAlert('Validation Error: ' + validation.error, 'error');
+                return;
+            }
+
+            // Show loading state
+            resolveBtn.disabled = true;
+            loadingSpinner.style.display = 'block';
+
+            try {
+                // Resolve IP
+                const result = await resolveIP(validation.hostname);
+
+                if (result.success) {
+                    displayResult(validation.cleanUrl, validation.hostname, result.ip);
+                } else {
+                    displayResult(validation.cleanUrl, validation.hostname, null);
+                    showAlert('Resolution Error: ' + result.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Unexpected error: ' + error.message, 'error');
+            } finally {
+                // Hide loading state
+                resolveBtn.disabled = false;
+                loadingSpinner.style.display = 'none';
+            }
+        });
+
+        // Form validation
+        (function () {
+            'use strict';
+            window.addEventListener('load', function () {
+                const forms = document.getElementsByClassName('needs-validation');
+                Array.prototype.filter.call(forms, function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (form.checkValidity() === false) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+            }, false);
+        })();
+
+        // Auto-focus on the input field
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlInput = document.getElementById('url');
+            if (urlInput) {
+                urlInput.focus();
+            }
+        });
+    </script>
+</body>
+
+</html>
